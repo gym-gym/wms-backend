@@ -1,0 +1,44 @@
+﻿[INFO] JAVA_HOME: C:\PROGRA~1\MIE74D~1\JDK-21~1.10-
+[INFO] arthas-boot version: 4.3.6
+[INFO] arthas home: E:\deepseek top work\06_计算机简历生成\tools\arthas
+[INFO] Try to attach process 16572
+C:\PROGRA~1\MIE74D~1\JDK-21~1.10-\bin\java.exe : Picked up JAVA_TOOL_OPTIONS: 
+    + CategoryInfo          : NotSpecified: (Picked up JAVA_TOOL_OPTIONS: :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[INFO] Attach process 16572 success.
+[INFO] arthas-client connect 127.0.0.1 3659
+  ,---.  ,------. ,--------.,--.  ,--.  ,---.   ,---.                           
+ /  O  \ |  .--. ''--.  .--'|  '--'  | /  O  \ '   .-'                          
+|  .-.  ||  '--'.'   |  |   |  .--.  ||  .-.  |`.  `-.                          
+|  | |  ||  |\  \    |  |   |  |  |  ||  | |  |.-'    |                         
+`--' `--'`--' '--'   `--'   `--'  `--'`--' `--'`-----'                          
+
+wiki         https://arthas.aliyun.com/doc                                      
+version      4.3.6                                                              
+main_class   target\wms-1.0.0.jar                                               
+pid          16572                                                              
+start_time   2026-12-16 13:37:06.220                                            
+current_time 2026-12-16 13:45:04.183                                            
+
+[arthas@16572]$ trace com.example.wms.service.InboundService audit -n 1 | plaint 
+ext
+Press Q or Ctrl+C to abort.
+Affect(class count: 2 , method count: 2) cost in 225 ms, listenerId: 1
+`---ts=2026-12-16 13:45:15.354;thread_name=http-nio-8081-exec-1;id=75;is_daemon=true;priority=5;TCCL=org.springframework.boot.web.embedded.tomcat.TomcatEmbeddedWebappClassLoader@749ad37c
+    `---[122.9647ms] com.example.wms.service.InboundService$$SpringCGLIB$$0:audit()
+        `---[99.87% 122.805ms ] org.springframework.cglib.proxy.MethodInterceptor:intercept()
+            `---[50.14% 61.5735ms ] com.example.wms.service.InboundService:audit()
+                +---[5.19% 3.1978ms ] com.example.wms.mapper.doc.InboundOrderMapper:selectById() #124
+                +---[0.01% 0.0057ms ] com.example.wms.entity.InboundOrder:getStatus() #128
+                +---[0.02% 0.011ms ] com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper:<init>() #131
+                +---[0.06% 0.0363ms ] com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper:eq() #132
+                +---[4.57% 2.8114ms ] com.example.wms.mapper.doc.InboundItemMapper:selectList() #131
+                +---[0.03% 0.019ms ] com.example.wms.service.InboundService:normalize() #136
+                +---[28.62% 17.6219ms ] org.springframework.transaction.support.TransactionTemplate:executeWithoutResult() #138
+                +---[54.20% 33.3701ms ] org.springframework.transaction.support.TransactionTemplate:executeWithoutResult() #149
+                `---[0.01% 0.0086ms ] com.example.wms.entity.InboundOrder:getOrderNo() #187
+
+Command execution times exceed limit: 1, so command will exit. You can set it with -n option.
+[arthas@16572]$ 
+
