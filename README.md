@@ -2,6 +2,8 @@
 
 面向仓储业务的 Spring Boot 3 后端：仓库/库位/物料、入库/出库单据、库存台账与流水，重点实现 **Seata AT 跨库全局事务**、**Spring AOP 幂等/操作日志**、**CXF WebService**，并用 **Arthas** 做过接口 trace 分析。
 
+详细项目介绍、业务流程和关键代码见：[docs/WMS项目介绍与关键点.md](docs/WMS项目介绍与关键点.md)。
+
 ## 技术栈
 
 - Java 17 / Spring Boot 3.2.5 / Spring MVC
